@@ -1,0 +1,177 @@
+{
+  "source": "DatasetML.ipynb",
+  "test_set_size": 63959,
+  "positive_class": "Asthma = 1 / Yes",
+  "deployed_model": "XGBoost",
+  "models": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.65,
+      "precision_positive": 0.22,
+      "recall_positive": 0.6,
+      "f1_positive": 0.32,
+      "sensitivity": 0.5955,
+      "specificity": 0.6635,
+      "roc_auc": 0.6736934256607252,
+      "confusion_matrix": [
+        [
+          36750,
+          18635
+        ],
+        [
+          3468,
+          5106
+        ]
+      ]
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.6447255272909207,
+      "precision_positive": 0.21,
+      "recall_positive": 0.57,
+      "f1_positive": 0.3,
+      "sensitivity": 0.5738,
+      "specificity": 0.6557,
+      "roc_auc": 0.6550708898852717,
+      "confusion_matrix": [
+        [
+          36316,
+          19069
+        ],
+        [
+          3654,
+          4920
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.681155114995544,
+      "precision_positive": 0.22,
+      "recall_positive": 0.56,
+      "f1_positive": 0.32,
+      "sensitivity": 0.5562,
+      "specificity": 0.7005,
+      "roc_auc": 0.676714386153595,
+      "confusion_matrix": [
+        [
+          38797,
+          16588
+        ],
+        [
+          3805,
+          4769
+        ]
+      ]
+    },
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.758313919854907,
+      "precision_positive": 0.22,
+      "recall_positive": 0.32,
+      "f1_positive": 0.26,
+      "sensitivity": 0.3204,
+      "specificity": 0.8261,
+      "roc_auc": 0.6308,
+      "confusion_matrix": [
+        [
+          45754,
+          9631
+        ],
+        [
+          5827,
+          2747
+        ]
+      ]
+    },
+    {
+      "model": "KNN",
+      "accuracy": 0.8512640910583342,
+      "precision_positive": 0.27,
+      "recall_positive": 0.06,
+      "f1_positive": 0.1,
+      "sensitivity_reported": 0.3204,
+      "specificity_reported": 0.8261,
+      "roc_auc": 0.5723,
+      "confusion_matrix": [
+        [
+          53899,
+          1486
+        ],
+        [
+          8027,
+          547
+        ]
+      ],
+      "verification_required": "Notebook-reported sensitivity/specificity do not match its confusion matrix; do not display them until verified."
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.6678028111759096,
+      "precision_positive": 0.22,
+      "recall_positive": 0.58,
+      "f1_positive": 0.32,
+      "sensitivity": 0.5842,
+      "specificity": 0.6807,
+      "roc_auc": 0.6786,
+      "confusion_matrix": [
+        [
+          37703,
+          17682
+        ],
+        [
+          3565,
+          5009
+        ]
+      ],
+      "deployed": true
+    },
+    {
+      "model": "MLP",
+      "accuracy": 0.8655544958489032,
+      "precision_positive": 0.46,
+      "recall_positive": 0.02,
+      "f1_positive": 0.03,
+      "sensitivity": 0.0167,
+      "specificity": 0.997,
+      "roc_auc": 0.6753,
+      "confusion_matrix": [
+        [
+          55217,
+          168
+        ],
+        [
+          8431,
+          143
+        ]
+      ]
+    },
+    {
+      "model": "TabM",
+      "accuracy": 0.6586563267092982,
+      "precision_positive": 0.22,
+      "recall_positive": 0.6,
+      "f1_positive": 0.32,
+      "sensitivity": 0.596,
+      "specificity": 0.6684,
+      "roc_auc": 0.6799,
+      "confusion_matrix": [
+        [
+          37017,
+          18368
+        ],
+        [
+          3464,
+          5110
+        ]
+      ]
+    }
+  ],
+  "excluded_models": [
+    {
+      "model": "SVM",
+      "reason": "Not retained for the final project comparison."
+    }
+  ],
+  "display_rule": "Use notebook-derived values only. Do not fabricate missing metrics or silently correct inconsistencies."
+}

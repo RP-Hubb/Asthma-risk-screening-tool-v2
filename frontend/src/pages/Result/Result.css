@@ -1,0 +1,304 @@
+.result-page {
+  padding: 4rem 0;
+  min-height: calc(100vh - 72px);
+  background-color: var(--bg-primary);
+  animation: fadeIn var(--transition-normal);
+}
+
+.result-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.result-title {
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.result-disclaimer {
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+/* Gauge */
+.gauge-container {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.gauge-svg {
+  width: 250px;
+  height: 250px;
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 12;
+}
+
+.gauge-progress {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.5s cubic-bezier(0.1, 0.7, 0.1, 1);
+}
+
+.gauge-text {
+  fill: var(--text-primary);
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.gauge-label {
+  fill: var(--text-secondary);
+  font-size: 0.875rem;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Metadata Row */
+.metadata-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metadata-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.metadata-value {
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* SHAP Section */
+.shap-section {
+  margin-top: 4rem;
+}
+
+.shap-header {
+  margin-bottom: 2rem;
+}
+
+.shap-title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.shap-description {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.shap-summary-text {
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  color: var(--text-primary);
+  padding: 1rem;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary-color);
+}
+
+.shap-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.shap-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+.legend-color.positive { background-color: var(--danger-color); }
+.legend-color.negative { background-color: var(--accent-color); }
+
+.shap-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.shap-bar-container {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.shap-bar-container:hover .shap-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.shap-label {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.shap-bar-track {
+  height: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.shap-baseline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--border-color);
+  z-index: 1;
+}
+
+.shap-bar {
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  z-index: 2;
+  transition: width 1s cubic-bezier(0.1, 0.7, 0.1, 1);
+}
+
+.shap-bar.positive {
+  background-color: var(--danger-color);
+}
+
+.shap-bar.negative {
+  background-color: var(--accent-color);
+}
+
+.shap-value {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.shap-tooltip {
+  position: absolute;
+  left: 30%;
+  bottom: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  z-index: 10;
+  width: 250px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+.shap-tooltip p {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.shap-expand-btn {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.transparency-section {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.transparency-section h3 {
+  margin-bottom: 1rem;
+}
+
+.flow-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-tertiary);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.flow-diagram-step {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+@media (max-width: 600px) {
+  .shap-bar-container {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .shap-label {
+    text-align: left;
+  }
+  .shap-tooltip {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+}

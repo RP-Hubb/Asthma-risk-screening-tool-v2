@@ -1,0 +1,227 @@
+{
+  "project": "Asthma Risk Screening Tool",
+  "deployed_model": "XGBoost",
+  "target": "Asthma",
+  "user_input_feature_count": 15,
+  "model_predictor_feature_count": 21,
+  "strict_rule": "Prediction form must contain exactly these 15 original dataset features and no additional predictors.",
+  "features": [
+    {
+      "name": "HeartDisease",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "encoding": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "BMI",
+      "type": "number"
+    },
+    {
+      "name": "Smoking",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "encoding": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "AlcoholDrinking",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "encoding": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Stroke",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "encoding": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "PhysicalHealth",
+      "type": "number",
+      "range": [
+        0,
+        30
+      ]
+    },
+    {
+      "name": "MentalHealth",
+      "type": "number",
+      "range": [
+        0,
+        30
+      ]
+    },
+    {
+      "name": "DiffWalking",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "encoding": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Sex",
+      "values": [
+        "Female",
+        "Male"
+      ],
+      "encoding": {
+        "Female": 0,
+        "Male": 1
+      }
+    },
+    {
+      "name": "AgeCategory",
+      "values": [
+        "18-24",
+        "25-29",
+        "30-34",
+        "35-39",
+        "40-44",
+        "45-49",
+        "50-54",
+        "55-59",
+        "60-64",
+        "65-69",
+        "70-74",
+        "75-79",
+        "80 or older"
+      ]
+    },
+    {
+      "name": "Race",
+      "values": [
+        "Asian",
+        "Black",
+        "Hispanic",
+        "Other",
+        "White"
+      ]
+    },
+    {
+      "name": "Diabetic",
+      "values": [
+        "No",
+        "No, borderline diabetes",
+        "Yes",
+        "Yes (during pregnancy)"
+      ]
+    },
+    {
+      "name": "PhysicalActivity",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "encoding": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "GenHealth",
+      "values": [
+        "Poor",
+        "Fair",
+        "Good",
+        "Very good",
+        "Excellent"
+      ]
+    },
+    {
+      "name": "SleepTime",
+      "type": "number",
+      "range": [
+        0,
+        24
+      ]
+    }
+  ],
+  "model_features_in_order": [
+    "HeartDisease",
+    "BMI",
+    "Smoking",
+    "AlcoholDrinking",
+    "Stroke",
+    "PhysicalHealth",
+    "MentalHealth",
+    "DiffWalking",
+    "Sex",
+    "AgeCategory",
+    "PhysicalActivity",
+    "GenHealth",
+    "SleepTime",
+    "Race_Asian",
+    "Race_Black",
+    "Race_Hispanic",
+    "Race_Other",
+    "Race_White",
+    "Diabetic_No, borderline diabetes",
+    "Diabetic_Yes",
+    "Diabetic_Yes (during pregnancy)"
+  ],
+  "preprocessing": {
+    "binary_yes_no": [
+      "HeartDisease",
+      "Smoking",
+      "AlcoholDrinking",
+      "Stroke",
+      "DiffWalking",
+      "PhysicalActivity"
+    ],
+    "sex_mapping": {
+      "Female": 0,
+      "Male": 1
+    },
+    "age_mapping": {
+      "18-24": 0,
+      "25-29": 1,
+      "30-34": 2,
+      "35-39": 3,
+      "40-44": 4,
+      "45-49": 5,
+      "50-54": 6,
+      "55-59": 7,
+      "60-64": 8,
+      "65-69": 9,
+      "70-74": 10,
+      "75-79": 11,
+      "80 or older": 12
+    },
+    "genhealth_mapping": {
+      "Poor": 0,
+      "Fair": 1,
+      "Good": 2,
+      "Very good": 3,
+      "Excellent": 4
+    },
+    "one_hot_columns": [
+      "Race",
+      "Diabetic"
+    ],
+    "one_hot_drop_first": true,
+    "scaling_required_for_xgboost": false
+  }
+}

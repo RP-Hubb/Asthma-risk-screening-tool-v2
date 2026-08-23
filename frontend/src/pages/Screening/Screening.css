@@ -1,0 +1,235 @@
+.screening-page {
+  padding: 4rem 0;
+  min-height: calc(100vh - 72px); /* Minus header */
+  background-color: var(--bg-primary);
+}
+
+.screening-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.screening-title {
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.screening-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.screening-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.progress-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.progress-line {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--border-color);
+  z-index: 1;
+}
+
+.progress-line-fill {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  z-index: 2;
+  transition: width var(--transition-normal);
+}
+
+.progress-step {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-primary);
+  padding: 0 0.5rem;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.progress-step.active .step-circle {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+}
+
+.progress-step.completed .step-circle {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+.step-label {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.progress-step.active .step-label,
+.progress-step.completed .step-label {
+  color: var(--text-primary);
+}
+
+/* Hide labels on very small screens to avoid overlap */
+@media (max-width: 500px) {
+  .step-label {
+    display: none;
+  }
+}
+
+.screening-form {
+  min-height: 400px;
+}
+
+.form-step {
+  animation: fadeIn var(--transition-normal);
+}
+
+.step-title {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.review-section {
+  margin-bottom: 2rem;
+}
+
+.review-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.review-section-title {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  background-color: var(--bg-tertiary);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+}
+
+.review-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.review-value {
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Analysis State */
+.analysis-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  animation: fadeIn var(--transition-normal);
+}
+
+.analysis-spinner {
+  width: 4rem;
+  height: 4rem;
+  border: 4px solid var(--primary-light);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 2rem;
+}
+
+.analysis-steps {
+  margin-top: 2rem;
+  text-align: left;
+  display: inline-block;
+}
+
+.analysis-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.analysis-step.done {
+  color: var(--success-color);
+}
+
+.analysis-step.active {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.analysis-step-icon {
+  width: 1.25rem;
+  display: inline-flex;
+  justify-content: center;
+}
+
+/* Result specific */
+.result-card {
+  text-align: center;
+}
+.result-card h2 {
+  margin-bottom: 1rem;
+}

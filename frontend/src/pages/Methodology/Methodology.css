@@ -1,0 +1,530 @@
+/* Methodology.css - Rebuilt with standard block flow, Grid, and Flexbox */
+
+.methodology-page {
+  animation: fadeIn var(--transition-normal);
+  padding-bottom: 6rem;
+  color: var(--text-primary);
+}
+
+.content-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 1. HERO SECTION */
+.methodology-hero {
+  text-align: center;
+  padding: 6rem 1rem 4rem;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 80px;
+  /* Hero bottom margin 80-120px */
+}
+
+.hero-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.methodology-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.methodology-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.methodology-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.methodology-badge svg {
+  color: var(--primary-color);
+}
+
+/* 2. SECTIONS */
+.methodology-section {
+  margin-bottom: 100px;
+  /* Section spacing 80-100px */
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--text-primary);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+/* 3. VERTICAL TIMELINE */
+.vertical-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Optional vertical line placed behind the cards, strictly decorative */
+.vertical-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28px;
+  /* Centers behind the badge on desktop */
+  width: 2px;
+  background-color: var(--border-color);
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .vertical-timeline::before {
+    display: none;
+    /* Hide decorative line on smaller screens for simplicity */
+  }
+}
+
+.methodology-card {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px 32px;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  height: auto;
+  min-height: 100px;
+}
+
+.methodology-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.methodology-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.stage-badge {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.icon-wrapper {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.methodology-card-header h2 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.methodology-card-body p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.methodology-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.clinical-note {
+  font-size: 0.9rem !important;
+  color: var(--text-tertiary) !important;
+  background-color: var(--bg-tertiary);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--border-color);
+}
+
+.bullet-list {
+  margin-left: 1.5rem;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.bullet-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* 4. PIPELINE CARD & HORIZONTAL FLOW */
+.pipeline-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: center;
+}
+
+.pipeline-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.flow-diagram.horizontal-flow {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.flow-diagram.vertical-flow {
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .flow-diagram.horizontal-flow {
+    flex-direction: column;
+  }
+}
+
+.flow-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 180px;
+  text-align: center;
+}
+
+.flow-box.highlight {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+}
+
+.flow-arrow {
+  color: var(--text-tertiary);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+@media (min-width: 769px) {
+  .flow-diagram.horizontal-flow .flow-arrow {
+    transform: rotate(-90deg);
+    /* Make it point right on desktop */
+  }
+}
+
+/* 5. EXPANDABLE SECTION */
+.expandable-section {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+  text-align: left;
+}
+
+.expand-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  margin: 0 auto;
+}
+
+.expand-btn:hover {
+  text-decoration: underline;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  background-color: var(--bg-primary);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  animation: fadeIn var(--transition-fast);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.feature-item svg {
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+/* 6. MODEL EVALUATION */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.model-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.metrics-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.metrics-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.metrics-header h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.deployed-badge {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 2rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.metric-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* 7. ARCHITECTURE CARD */
+.architecture-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+}
+
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.arch-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+}
+
+.arch-box.frontend {
+  border-top: 4px solid #61dafb;
+}
+
+.arch-box.backend {
+  border-top: 4px solid #009688;
+}
+
+.arch-box.ml {
+  border-top: 4px solid var(--primary-color);
+}
+
+.arch-box.highlight {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.arch-arrow {
+  color: var(--text-tertiary);
+  font-size: 1.5rem;
+  padding: 0.5rem 0;
+  text-align: center;
+}
+
+.arch-split {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.arch-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.arch-join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* 8. CONTRIBUTIONS */
+.contributions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.contribution-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.contribution-item svg {
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+/* RESPONSIVE UTILITIES */
+@media (max-width: 500px) {
+  .methodology-card {
+    padding: 20px 16px;
+  }
+
+  .methodology-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .pipeline-card,
+  .metrics-card,
+  .architecture-card {
+    padding: 24px 16px;
+  }
+
+  .arch-split {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .arch-box {
+    max-width: 100%;
+  }
+}
+
+/* ANIMATIONS */
+@media (prefers-reduced-motion: reduce) {
+
+  .methodology-page,
+  .methodology-card,
+  .feature-grid {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  .methodology-card:hover {
+    transform: none;
+  }
+}

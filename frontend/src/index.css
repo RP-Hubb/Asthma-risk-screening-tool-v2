@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Medical Instrument Light Theme */
+  --bg-primary: #FAFAFC; /* Stark clean background */
+  --bg-secondary: #FFFFFF; /* Pure white panels */
+  --bg-tertiary: #F1F3F5; /* Subtle separation */
+  
+  --text-primary: #1A1D20; /* Deep charcoal for stark contrast */
+  --text-secondary: #495057; /* Mid grey for labels */
+  --text-tertiary: #868E96; /* Subtle info */
+  
+  /* Primary Accent: Precision Emerald & Deep Indigo */
+  --primary-color: #2F55D4; /* Deep Indigo/Blue */
+  --primary-hover: #1E3A8A;
+  --primary-light: #E0E7FF;
+  
+  /* Action / Data Accent */
+  --accent-color: #059669; /* Precision Emerald */
+  --accent-light: #D1FAE5;
+  --accent-border: #10B981;
+  
+  --danger-color: #DC2626;
+  --danger-light: #FEE2E2;
+  
+  --success-color: #059669;
+  --success-light: #D1FAE5;
+  
+  --warning-color: #D97706;
+  --warning-light: #FEF3C7;
+
+  --border-color: #DEE2E6; /* Crisp sharp borders */
+  --border-focus: #2F55D4;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #1E3A8A, #2F55D4);
+  --gradient-accent: linear-gradient(135deg, #059669, #10B981);
+  --gradient-bg: linear-gradient(to bottom, #FAFAFC, #F1F3F5);
+  
+  /* Shadows - Minimalist and sharp */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  
+  /* Border Radius - Crisper, less playful */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+  
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  /* Medical Instrument Dark Theme (High-tech scanner look) */
+  --bg-primary: #0A0C10; /* Deep ink background */
+  --bg-secondary: #12151C; /* Slightly elevated panels */
+  --bg-tertiary: #1B1F27; /* Further elevation */
+  
+  --text-primary: #F8F9FA; /* Crisp white */
+  --text-secondary: #ADB5BD; /* Light grey */
+  --text-tertiary: #6C757D; /* Muted grey */
+  
+  --primary-color: #60A5FA; /* Electric blue */
+  --primary-hover: #93C5FD;
+  --primary-light: #1E3A8A;
+  
+  --accent-color: #10B981; /* Glowing emerald */
+  --accent-light: #064E3B;
+  --accent-border: #34D399;
+  
+  --border-color: #2D333B; /* Sharp dark borders */
+  --border-focus: #60A5FA;
+  
+  --gradient-primary: linear-gradient(135deg, #2563EB, #3B82F6);
+  --gradient-accent: linear-gradient(135deg, #059669, #10B981);
+  --gradient-bg: linear-gradient(to bottom, #0A0C10, #12151C);
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.5rem, 4vw, 4rem); letter-spacing: -0.04em; }
+h2 { font-size: clamp(1.8rem, 3vw, 2.25rem); }
+h3 { font-size: 1.25rem; font-weight: 500; }
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Dynamic Animations - Made more precise and mechanical */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 400ms ease forwards;
+}
+
+.animate-slide-up {
+  animation: revealUp 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Utility Classes */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  letter-spacing: -0.02em;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .glass-panel {
+  background: rgba(18, 21, 28, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- SPLASH SCREEN (Refined) --- */
+.splash-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-primary);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: splashEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-logo {
+  width: 64px;
+  height: 64px;
+  background: var(--bg-secondary);
+  color: var(--primary-color);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-logo::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(transparent, rgba(96, 165, 250, 0.2), transparent);
+  animation: scanline 2s linear infinite;
+}
+
+.splash-logo svg {
+  width: 32px;
+  height: 32px;
+}
+
+.splash-title {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.splash-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  font-family: var(--font-mono);
+}
+
+.splash-prompt {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.splash-prompt .pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes splashEntrance {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+

@@ -1,0 +1,300 @@
+.comparison-page {
+  padding: 4rem 0;
+  min-height: calc(100vh - 72px);
+  background-color: var(--bg-primary);
+  animation: fadeIn var(--transition-normal);
+}
+
+.comparison-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.comparison-title {
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.comparison-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.deployed-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Architecture Visual */
+.architecture-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 3rem 0;
+  gap: 1rem;
+}
+
+.arch-box {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 1rem 2rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  min-width: 250px;
+}
+
+.arch-box h3 {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.arch-box p {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.arch-box.highlight {
+  border-color: var(--primary-color);
+  background-color: var(--bg-secondary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+.arch-box.highlight h3 {
+  color: var(--primary-color);
+}
+
+.arch-arrow {
+  color: var(--text-tertiary);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Table */
+.table-container {
+  overflow-x: auto;
+  margin: 3rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.comparison-table th {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.comparison-table tbody tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.comparison-table tr.deployed-row {
+  background-color: var(--primary-light);
+}
+.comparison-table tr.deployed-row td {
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+.comparison-table tr.deployed-row td:first-child {
+  color: var(--primary-hover);
+}
+
+[data-theme="dark"] .comparison-table tr.deployed-row td {
+  color: var(--primary-color);
+}
+[data-theme="dark"] .comparison-table tr.deployed-row td:first-child {
+  color: var(--primary-color);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-badge.deployed {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+}
+.status-badge.comparison {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+/* Note */
+.transparency-note {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-tertiary);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+  border-left: 4px solid var(--accent-color);
+}
+
+/* Visualization */
+.visualization-section {
+  margin: 4rem 0;
+}
+
+.visualization-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.visualization-header h2 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.metric-selector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.metric-selector label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.metric-selector select {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 20%) 1fr 60px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chart-label {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+}
+
+.chart-track {
+  height: 24px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  background-color: var(--text-tertiary);
+  border-radius: var(--radius-sm);
+  transition: width 1s cubic-bezier(0.1, 0.7, 0.1, 1);
+}
+.chart-bar.highlighted {
+  background-color: var(--primary-color);
+}
+
+.chart-value {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Expandable Definitions */
+.definitions-section {
+  margin-top: 4rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+}
+
+.definitions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.def-card {
+  background-color: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+.def-card h4 {
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+.def-card p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .chart-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .chart-label, .chart-value {
+    text-align: left;
+  }
+}
