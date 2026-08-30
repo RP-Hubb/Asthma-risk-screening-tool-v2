@@ -41,7 +41,7 @@ def predict(payload: AsthmaRiskInput):
 
 @app.get("/models/comparison")
 def get_model_comparison():
-    path = os.path.join(os.path.dirname(__file__), "..", "model_results.json")
+    path = os.path.join(os.path.dirname(__file__), "model_results.json")
     try:
         with open(path, "r") as f:
             return json.load(f)

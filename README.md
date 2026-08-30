@@ -1,58 +1,16 @@
-# Asthma Risk Screening Tool
+# React + Vite
 
-An end-to-end machine learning application that predicts the risk of asthma based on health and lifestyle indicators. It provides a FastAPI backend for model inference and a modern React (Vite) frontend for risk screening, results visualization, and model methodology comparison.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Architecture
+Currently, two official plugins are available:
 
-* **Backend**: FastAPI (Python) serving a trained XGBoost model.
-* **Frontend**: React + Vite + Vanilla CSS, featuring a responsive, modern UI.
-* **Machine Learning**: XGBoost classifier trained on health data, with SHAP integration for explainability.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Features
+## React Compiler
 
-1. **Risk Assessment**: A user-friendly form to input 15 health parameters (e.g., BMI, smoking status, age category).
-2. **Model Insights**: Shows how the XGBoost model came to its conclusion using SHAP feature importance.
-3. **Methodology & Comparison**: A dashboard comparing various classification models (Random Forest, Logistic Regression, XGBoost, etc.) tested during development.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Setup & Installation
+## Expanding the Oxlint configuration
 
-### 1. Backend Setup
-
-Ensure you have Python 3.9+ installed.
-
-```bash
-cd backend
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-Run the backend server:
-```bash
-uvicorn main:app --reload
-```
-The API will be available at `http://127.0.0.1:8000`.
-
-### 2. Frontend Setup
-
-Ensure you have Node.js 18+ installed.
-
-```bash
-cd frontend
-npm install
-```
-
-Start the development server:
-```bash
-npm run dev
-```
-The application will be available at `http://localhost:5173`.
-
-## Machine Learning Pipeline
-
-The underlying model uses 21 specific features after one-hot encoding categorical variables. No feature scaling is applied, in accordance with tree-based model best practices. The models were evaluated on Accuracy, ROC-AUC, Sensitivity, and Specificity, with XGBoost chosen for deployment due to its optimal balance of performance metrics.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
