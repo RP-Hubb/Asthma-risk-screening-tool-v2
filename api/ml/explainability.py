@@ -1,22 +1,25 @@
-import shap
-import pandas as pd
-import numpy as np
+import xgboost as xgb
 from ml.prediction import get_model
+from ml.preprocessing import MODEL as feature_names
 
 _model = get_model()
-_explainer = shap.TreeExplainer(_model)
 
-def get_shap_explanation(features_df: pd.DataFrame) -> dict:
-    shap_values = _explainer.shap_values(features_df)
+def get_shap_explanation(features_list: list[float]) -> dict:
+    dmatrix = xgb.DMatrix([features_list], feature_names=feature_names)
     
-    # XGBoost binary classification SHAP values format handling
-    vals = shap_values[0] if isinstance(shap_values, list) else shap_values[0]
+    # Calculate SHAP values natively with XGBoost
+    contribs = _model.predict(dmatrix, pred_contribs=True)
     
-    raw_features = features_df.columns.tolist()
+    # The output is of shape (n_samples, n_features + 1)
+    # The last element is the expected value (base score)
+    vals = contribs[0]
+    
+    expected_val = float(vals[-1])
+    feature_vals = vals[:-1]
     
     contributions = []
-    for i, feature in enumerate(raw_features):
-        value = float(vals[i])
+    for i, feature in enumerate(feature_names):
+        value = float(feature_vals[i])
         
         label = feature
         if label.startswith("Race_"):
@@ -30,11 +33,7 @@ def get_shap_explanation(features_df: pd.DataFrame) -> dict:
             "value": value
         })
         
-    expected_val = _explainer.expected_value
-    if isinstance(expected_val, (list, tuple, np.ndarray)):
-        expected_val = expected_val[0]
-        
     return {
-        "expected_value": float(expected_val),
+        "expected_value": expected_val,
         "contributions": contributions
     }

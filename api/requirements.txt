@@ -1,9 +1,4 @@
 fastapi
 uvicorn
-pandas
 xgboost
-shap
-scikit-learn
-pytest
 pydantic
-httpx
