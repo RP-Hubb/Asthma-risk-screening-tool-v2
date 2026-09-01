@@ -110,7 +110,7 @@ export const Screening = ({ onComplete }) => {
       checkRequired(['Smoking', 'AlcoholDrinking', 'PhysicalActivity']);
     } else if (step === 3) {
       checkRequired(['BMI', 'PhysicalHealth', 'MentalHealth', 'DiffWalking', 'SleepTime']);
-      
+
       // Numeric validations
       if (formData.BMI && (isNaN(formData.BMI) || formData.BMI <= 10 || formData.BMI >= 100)) {
         newErrors.BMI = 'Please enter a valid BMI (10-100)';
@@ -150,10 +150,10 @@ export const Screening = ({ onComplete }) => {
 
   const handleSubmit = async () => {
     if (!validateStep(4)) return; // Final safety check
-    
+
     setApiState('loading');
     setApiError('');
-    
+
     try {
       // Ensure numeric types for the payload
       const payload = {
@@ -164,7 +164,8 @@ export const Screening = ({ onComplete }) => {
         SleepTime: parseInt(formData.SleepTime, 10)
       };
 
-      const response = await fetch((import.meta.env.VITE_API_URL || '') + '/api/predict', {
+      const response = await fetch((import.meta.env.VITE_API_URL || '/api') + '/predict', {
+
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -180,7 +181,7 @@ export const Screening = ({ onComplete }) => {
       const data = await response.json();
       setResult(data);
       setApiState('success');
-      
+
     } catch (err) {
       console.error("Prediction API Error:", err);
       setApiError(err.message || 'An unexpected error occurred.');
@@ -260,7 +261,7 @@ export const Screening = ({ onComplete }) => {
               let stepClass = '';
               if (currentStep === stepNum) stepClass = 'active';
               else if (currentStep > stepNum) stepClass = 'completed';
-              
+
               return (
                 <div key={idx} className={`progress-step ${stepClass}`}>
                   <div className="step-circle">
@@ -277,7 +278,7 @@ export const Screening = ({ onComplete }) => {
               {currentStep === 1 && (
                 <div className="form-step">
                   <h2 className="step-title">Health Conditions</h2>
-                  
+
                   <RadioGroup
                     label="Have you ever reported having coronary heart disease (MI) or myocardial infarction?"
                     name="HeartDisease"
@@ -286,7 +287,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(val) => handleChange('HeartDisease', val)}
                     error={errors.HeartDisease}
                   />
-                  
+
                   <RadioGroup
                     label="Have you ever been told you had a stroke?"
                     name="Stroke"
@@ -310,7 +311,7 @@ export const Screening = ({ onComplete }) => {
               {currentStep === 2 && (
                 <div className="form-step">
                   <h2 className="step-title">Lifestyle</h2>
-                  
+
                   <RadioGroup
                     label="Have you smoked at least 100 cigarettes in your entire life?"
                     name="Smoking"
@@ -319,7 +320,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(val) => handleChange('Smoking', val)}
                     error={errors.Smoking}
                   />
-                  
+
                   <RadioGroup
                     label="Are you a heavy drinker? (Adult men >14 drinks/week, Adult women >7 drinks/week)"
                     name="AlcoholDrinking"
@@ -328,7 +329,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(val) => handleChange('AlcoholDrinking', val)}
                     error={errors.AlcoholDrinking}
                   />
-                  
+
                   <RadioGroup
                     label="During the past month, did you participate in any physical activities?"
                     name="PhysicalActivity"
@@ -343,7 +344,7 @@ export const Screening = ({ onComplete }) => {
               {currentStep === 3 && (
                 <div className="form-step">
                   <h2 className="step-title">Physical & Mental Health</h2>
-                  
+
                   <Input
                     label="Body Mass Index (BMI)"
                     type="number"
@@ -355,7 +356,7 @@ export const Screening = ({ onComplete }) => {
                     error={errors.BMI}
                     step="0.1"
                   />
-                  
+
                   <Input
                     label="Physical Health (Days)"
                     type="number"
@@ -366,7 +367,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(e) => handleChange('PhysicalHealth', e.target.value)}
                     error={errors.PhysicalHealth}
                   />
-                  
+
                   <Input
                     label="Mental Health (Days)"
                     type="number"
@@ -377,7 +378,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(e) => handleChange('MentalHealth', e.target.value)}
                     error={errors.MentalHealth}
                   />
-                  
+
                   <RadioGroup
                     label="Do you have serious difficulty walking or climbing stairs?"
                     name="DiffWalking"
@@ -386,7 +387,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(val) => handleChange('DiffWalking', val)}
                     error={errors.DiffWalking}
                   />
-                  
+
                   <Input
                     label="Sleep Time (Hours)"
                     type="number"
@@ -403,7 +404,7 @@ export const Screening = ({ onComplete }) => {
               {currentStep === 4 && (
                 <div className="form-step">
                   <h2 className="step-title">Demographics & General Health</h2>
-                  
+
                   <RadioGroup
                     label="Biological Sex"
                     name="Sex"
@@ -415,7 +416,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(val) => handleChange('Sex', val)}
                     error={errors.Sex}
                   />
-                  
+
                   <Select
                     label="Age Category"
                     id="AgeCategory"
@@ -424,7 +425,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(e) => handleChange('AgeCategory', e.target.value)}
                     error={errors.AgeCategory}
                   />
-                  
+
                   <Select
                     label="Race / Ethnicity"
                     id="Race"
@@ -433,7 +434,7 @@ export const Screening = ({ onComplete }) => {
                     onChange={(e) => handleChange('Race', e.target.value)}
                     error={errors.Race}
                   />
-                  
+
                   <Select
                     label="General Health"
                     id="GenHealth"
@@ -450,7 +451,7 @@ export const Screening = ({ onComplete }) => {
                 <div className="form-step">
                   <h2 className="step-title">Review Information</h2>
                   <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Please verify that all 15 inputs are correct before running the XGBoost model analysis.</p>
-                  
+
                   <div className="review-section">
                     <div className="review-section-header">
                       <h3 className="review-section-title">Health Conditions</h3>
@@ -511,7 +512,7 @@ export const Screening = ({ onComplete }) => {
               ) : (
                 <div></div> // Empty div for flex spacing
               )}
-              
+
               {currentStep < 5 ? (
                 <Button variant="primary" onClick={handleNext}>Continue</Button>
               ) : (
