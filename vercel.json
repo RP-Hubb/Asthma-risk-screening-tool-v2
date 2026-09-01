@@ -1,13 +1,13 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.py"
-    }
-  ],
-  "functions": {
-    "api/**/*.py": {
-      "excludeFiles": "{node_modules/**,src/**,public/**,.git/**,dist/**,*.ipynb}"
-    }
-  }
+    "rewrites":  [
+                     {
+                         "source":  "/api/(.*)",
+                         "destination":  "/api/index.py"
+                     }
+                 ],
+    "functions":  {
+                      "api/**/*.py":  {
+                                          "excludeFiles":  "{node_modules/**,frontend/**,src/**,public/**,.git/**,dist/**,*.ipynb}"
+                                      }
+                  }
 }
