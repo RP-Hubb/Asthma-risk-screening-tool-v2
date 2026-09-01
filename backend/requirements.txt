@@ -1,9 +1,6 @@
 fastapi
 uvicorn
 pandas
-xgboost
-shap
-scikit-learn
-pytest
+xgboost-cpu
 pydantic
-httpx
+joblib
