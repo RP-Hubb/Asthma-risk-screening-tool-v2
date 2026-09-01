@@ -11,7 +11,8 @@ app = FastAPI(title="Asthma Risk Screening Tool API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"], # Or put your Vercel URL here for security
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
