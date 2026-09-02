@@ -1,19 +1,11 @@
 .card {
   background-color: var(--bg-secondary);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-fast);
+  transition: all var(--transition-normal);
   overflow: hidden;
   position: relative;
-}
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; width: 4px; height: 100%;
-  background-color: transparent;
-  transition: background-color var(--transition-fast);
 }
 
 .card-padding-none { padding: 0; }
@@ -21,11 +13,40 @@
 .card-padding-md { padding: 1.5rem; }
 .card-padding-lg { padding: 2rem; }
 
+.card-hoverable {
+  cursor: default;
+}
+
 .card-hoverable:hover {
   border-color: var(--primary-color);
-  box-shadow: 0 0 20px rgba(47, 85, 212, 0.05);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px) scale(1.005);
+}
+
+/* Gradient top-border accent on hover */
+.card-hoverable::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .card-hoverable:hover::before {
-  background-color: var(--primary-color);
+  opacity: 1;
+}
+
+/* Dark mode glassmorphism */
+[data-theme="dark"] .card {
+  background-color: rgba(18, 21, 28, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .card-hoverable:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 1px rgba(96, 165, 250, 0.2);
 }

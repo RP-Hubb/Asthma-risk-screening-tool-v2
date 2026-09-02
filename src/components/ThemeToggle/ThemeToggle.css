@@ -11,6 +11,8 @@
   cursor: pointer;
   transition: all var(--transition-fast);
   outline: none;
+  position: relative;
+  overflow: hidden;
 }
 
 .theme-toggle:hover {
@@ -28,4 +30,28 @@
   justify-content: center;
   /* Use a smooth opacity/transform transition if we wanted a complex icon swap */
   animation: fadeIn var(--transition-normal);
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+/* Ripple effect radiating from button */
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--text-primary);
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+}
+
+.theme-toggle:active::after {
+  opacity: 0.2;
+  transform: scale(0);
+  transition: 0s;
 }

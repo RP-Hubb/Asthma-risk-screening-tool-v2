@@ -98,9 +98,9 @@
 }
 
 .shap-track {
-  height: 12px;
+  height: 14px;
   background-color: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border-color);
@@ -113,26 +113,48 @@
   top: 0;
   animation: scaleX 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   transform-origin: left;
+  border-radius: var(--radius-md);
 }
 
-.shap-positive { background: var(--primary-color); }
-.shap-negative { background: var(--accent-color); }
+/* Shimmer highlight on SHAP bars */
+.shap-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2s ease-in-out 1.5s;
+}
+
+.shap-positive {
+  background: var(--gradient-primary);
+}
+.shap-negative {
+  background: var(--gradient-accent);
+}
 
 .shap-val {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 600;
+  animation: countUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
 }
 
-.shap-row:nth-child(1) .shap-val { color: var(--primary-color); }
-.shap-row:nth-child(2) .shap-val { color: var(--primary-color); }
-.shap-row:nth-child(3) .shap-val { color: var(--accent-color); }
+.shap-row:nth-child(1) .shap-val { color: var(--primary-color); animation-delay: 1s; }
+.shap-row:nth-child(2) .shap-val { color: var(--primary-color); animation-delay: 1.2s; }
+.shap-row:nth-child(3) .shap-val { color: var(--accent-color); animation-delay: 1.4s; }
 
 @keyframes scaleX {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
+/* CTA Section */
 .dashboard-cta-section {
   padding: 6rem 0;
   border-top: 1px solid var(--border-color);
@@ -142,10 +164,36 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   padding: 4rem 2rem;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow behind CTA */
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 400px; height: 400px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(47, 85, 212, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .cta-box::before {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.08), transparent 70%);
 }
 
 .cta-box h2 {
   margin-bottom: 1rem;
+  position: relative;
+}
+
+.cta-box p {
+  position: relative;
+}
+
+.cta-box .btn {
+  position: relative;
 }

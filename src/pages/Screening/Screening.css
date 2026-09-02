@@ -1,6 +1,6 @@
 .screening-page {
   padding: 4rem 0;
-  min-height: calc(100vh - 72px); /* Minus header */
+  min-height: calc(100vh - 72px);
   background-color: var(--bg-primary);
 }
 
@@ -39,19 +39,21 @@
   top: 14px;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   background-color: var(--border-color);
   z-index: 1;
+  border-radius: var(--radius-pill);
 }
 
 .progress-line-fill {
   position: absolute;
   top: 14px;
   left: 0;
-  height: 2px;
-  background-color: var(--primary-color);
+  height: 3px;
+  background: var(--gradient-primary);
   z-index: 2;
-  transition: width var(--transition-normal);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: var(--radius-pill);
 }
 
 .progress-step {
@@ -65,37 +67,45 @@
 }
 
 .step-circle {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 0.5rem;
-  transition: all var(--transition-fast);
+  transition: all var(--transition-normal);
 }
 
 .progress-step.active .step-circle {
   border-color: var(--primary-color);
   color: var(--primary-color);
   background-color: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(47, 85, 212, 0.1);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .progress-step.active .step-circle {
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
 }
 
 .progress-step.completed .step-circle {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
+  background: var(--gradient-primary);
+  border-color: transparent;
   color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(47, 85, 212, 0.3);
 }
 
 .step-label {
   font-size: 0.75rem;
   color: var(--text-tertiary);
   font-weight: 500;
+  transition: color var(--transition-fast);
 }
 
 .progress-step.active .step-label,
@@ -114,8 +124,9 @@
   min-height: 400px;
 }
 
+/* Step transitions */
 .form-step {
-  animation: fadeIn var(--transition-normal);
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .step-title {
@@ -157,23 +168,33 @@
   background-color: var(--bg-tertiary);
   padding: 1.5rem;
   border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
 }
 
 .review-item {
   display: flex;
   flex-direction: column;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.review-item:hover {
+  background-color: var(--bg-secondary);
 }
 
 .review-label {
   font-size: 0.75rem;
   color: var(--text-secondary);
   margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .review-value {
   font-size: 1rem;
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Analysis State */
@@ -209,6 +230,7 @@
   gap: 0.75rem;
   margin-bottom: 0.75rem;
   color: var(--text-secondary);
+  transition: color var(--transition-fast);
 }
 
 .analysis-step.done {

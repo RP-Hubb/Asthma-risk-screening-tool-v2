@@ -21,7 +21,7 @@ export const Hero = ({ navigateTo }) => {
   return (
     <section className="hero-section container">
       <div className="hero-content animate-slide-up">
-        <div className="hero-badge mono">XGBOOST CLASSIFIER // RESEARCH MODEL</div>
+        
         <h1 className="hero-title">Asthma Risk Screening Tool</h1>
         <p className="hero-description">
           A sophisticated clinical instrument utilizing a trained XGBoost machine-learning

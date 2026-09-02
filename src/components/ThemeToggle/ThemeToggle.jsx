@@ -14,6 +14,9 @@ export const ThemeToggle = () => {
     const newTheme = !isDark ? 'dark' : 'light';
     setIsDark(!isDark);
     
+    // Add transition class before changing theme to allow animation
+    document.documentElement.classList.add('theme-transitioning');
+    
     if (newTheme === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
     } else {
@@ -21,6 +24,11 @@ export const ThemeToggle = () => {
     }
     
     localStorage.setItem('theme', newTheme);
+    
+    // Remove transition class after animation completes
+    setTimeout(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+    }, 300);
   };
 
   return (

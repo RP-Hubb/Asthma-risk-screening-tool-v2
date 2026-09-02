@@ -87,13 +87,21 @@ function App() {
             <div className="splash-logo">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
             </div>
-            <h1 className="splash-title">Asthma Risk Screening</h1>
+            <h1 className="splash-title">
+              <span className="splash-word">Asthma&nbsp;</span>
+              <span className="splash-word">Risk&nbsp;</span>
+              <span className="splash-word">Screening</span>
+            </h1>
             <p className="splash-subtitle">Powered by XGBoost Machine Learning</p>
             
-            {/* Loading indicator instead of click prompt */}
             <div className="splash-prompt" style={{ opacity: 0.8 }}>
               <span className="pulse-dot"></span> Initializing System...
             </div>
+          </div>
+          
+          {/* Progress bar at bottom */}
+          <div className="splash-progress">
+            <div className="splash-progress-fill"></div>
           </div>
         </div>
       )}

@@ -2,21 +2,19 @@
 
 :root {
   /* Medical Instrument Light Theme */
-  --bg-primary: #FAFAFC; /* Stark clean background */
-  --bg-secondary: #FFFFFF; /* Pure white panels */
-  --bg-tertiary: #F1F3F5; /* Subtle separation */
+  --bg-primary: #FAFAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F1F3F5;
   
-  --text-primary: #1A1D20; /* Deep charcoal for stark contrast */
-  --text-secondary: #495057; /* Mid grey for labels */
-  --text-tertiary: #868E96; /* Subtle info */
+  --text-primary: #1A1D20;
+  --text-secondary: #495057;
+  --text-tertiary: #868E96;
   
-  /* Primary Accent: Precision Emerald & Deep Indigo */
-  --primary-color: #2F55D4; /* Deep Indigo/Blue */
+  --primary-color: #2F55D4;
   --primary-hover: #1E3A8A;
   --primary-light: #E0E7FF;
   
-  /* Action / Data Accent */
-  --accent-color: #059669; /* Precision Emerald */
+  --accent-color: #059669;
   --accent-light: #D1FAE5;
   --accent-border: #10B981;
   
@@ -29,66 +27,62 @@
   --warning-color: #D97706;
   --warning-light: #FEF3C7;
 
-  --border-color: #DEE2E6; /* Crisp sharp borders */
+  --border-color: #DEE2E6;
   --border-focus: #2F55D4;
   
-  /* Gradients */
   --gradient-primary: linear-gradient(135deg, #1E3A8A, #2F55D4);
   --gradient-accent: linear-gradient(135deg, #059669, #10B981);
   --gradient-bg: linear-gradient(to bottom, #FAFAFC, #F1F3F5);
   
-  /* Shadows - Minimalist and sharp */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-  --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  /* Shadows — Richer, with colored tints */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 12px rgba(47, 85, 212, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 12px 24px rgba(47, 85, 212, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 24px 48px rgba(47, 85, 212, 0.10), 0 8px 16px rgba(0, 0, 0, 0.04);
   
-  /* Border Radius - Crisper, less playful */
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
+  /* Border Radius — Softer, more modern */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   --radius-pill: 9999px;
   
-  /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   
-  /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-normal: 300ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="dark"] {
-  /* Medical Instrument Dark Theme (High-tech scanner look) */
-  --bg-primary: #0A0C10; /* Deep ink background */
-  --bg-secondary: #12151C; /* Slightly elevated panels */
-  --bg-tertiary: #1B1F27; /* Further elevation */
+  --bg-primary: #0A0C10;
+  --bg-secondary: #12151C;
+  --bg-tertiary: #1B1F27;
   
-  --text-primary: #F8F9FA; /* Crisp white */
-  --text-secondary: #ADB5BD; /* Light grey */
-  --text-tertiary: #6C757D; /* Muted grey */
+  --text-primary: #F8F9FA;
+  --text-secondary: #ADB5BD;
+  --text-tertiary: #6C757D;
   
-  --primary-color: #60A5FA; /* Electric blue */
+  --primary-color: #60A5FA;
   --primary-hover: #93C5FD;
   --primary-light: #1E3A8A;
   
-  --accent-color: #10B981; /* Glowing emerald */
+  --accent-color: #10B981;
   --accent-light: #064E3B;
   --accent-border: #34D399;
   
-  --border-color: #2D333B; /* Sharp dark borders */
+  --border-color: #2D333B;
   --border-focus: #60A5FA;
   
   --gradient-primary: linear-gradient(135deg, #2563EB, #3B82F6);
   --gradient-accent: linear-gradient(135deg, #059669, #10B981);
   --gradient-bg: linear-gradient(to bottom, #0A0C10, #12151C);
   
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
-  --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 1px rgba(96, 165, 250, 0.1);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5), 0 0 1px rgba(96, 165, 250, 0.15);
+  --shadow-float: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 1px rgba(96, 165, 250, 0.2);
 }
 
 * {
@@ -104,8 +98,30 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--transition-normal), color var(--transition-normal);
   letter-spacing: -0.01em;
+  position: relative;
+}
+
+.theme-transitioning, .theme-transitioning *, .theme-transitioning *::before, .theme-transitioning *::after {
+  transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Subtle background texture */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 600px 600px at 20% 10%, rgba(47, 85, 212, 0.03), transparent),
+    radial-gradient(ellipse 500px 500px at 80% 80%, rgba(5, 150, 105, 0.02), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(ellipse 600px 600px at 20% 10%, rgba(96, 165, 250, 0.04), transparent),
+    radial-gradient(ellipse 500px 500px at 80% 80%, rgba(16, 185, 129, 0.03), transparent);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -159,21 +175,15 @@ a:hover {
   padding: 0 2rem;
 }
 
-/* Dynamic Animations - Made more precise and mechanical */
+/* ===== ANIMATIONS ===== */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes scanline {
@@ -181,12 +191,53 @@ a:hover {
   100% { transform: translateY(100%); }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes progressFill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes letterReveal {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
 .animate-fade-in {
   animation: fadeIn 400ms ease forwards;
 }
 
 .animate-slide-up {
-  animation: revealUp 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: revealUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Utility Classes */
@@ -208,7 +259,7 @@ a:hover {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* --- SPLASH SCREEN (Refined) --- */
+/* ===== SPLASH SCREEN (Upgraded) ===== */
 .splash-screen {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -219,6 +270,7 @@ a:hover {
   justify-content: center;
   cursor: pointer;
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+  flex-direction: column;
 }
 
 .splash-screen.fade-out {
@@ -235,26 +287,29 @@ a:hover {
 }
 
 .splash-logo {
-  width: 64px;
-  height: 64px;
-  background: var(--bg-secondary);
-  color: var(--primary-color);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
+  width: 72px;
+  height: 72px;
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 2rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 32px rgba(47, 85, 212, 0.3);
   position: relative;
   overflow: hidden;
+}
+
+[data-theme="dark"] .splash-logo {
+  box-shadow: 0 8px 32px rgba(96, 165, 250, 0.3);
 }
 
 .splash-logo::after {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(transparent, rgba(96, 165, 250, 0.2), transparent);
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.15), transparent);
   animation: scanline 2s linear infinite;
 }
 
@@ -264,18 +319,31 @@ a:hover {
 }
 
 .splash-title {
-  font-size: 2rem;
-  font-weight: 500;
+  font-size: 2.25rem;
+  font-weight: 600;
   letter-spacing: -0.03em;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
   color: var(--text-primary);
 }
 
+/* Staggered word reveal */
+.splash-title .splash-word {
+  display: inline-block;
+  opacity: 0;
+  animation: letterReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.splash-title .splash-word:nth-child(1) { animation-delay: 0.2s; }
+.splash-title .splash-word:nth-child(2) { animation-delay: 0.35s; }
+.splash-title .splash-word:nth-child(3) { animation-delay: 0.5s; }
+.splash-title .splash-word:nth-child(4) { animation-delay: 0.65s; }
+
 .splash-subtitle {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   margin-bottom: 3rem;
   font-family: var(--font-mono);
+  opacity: 0;
+  animation: fadeIn 0.6s ease 0.8s forwards;
 }
 
 .splash-prompt {
@@ -288,6 +356,8 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-family: var(--font-mono);
+  opacity: 0;
+  animation: fadeIn 0.5s ease 1s forwards;
 }
 
 .splash-prompt .pulse-dot {
@@ -296,6 +366,24 @@ a:hover {
   background: var(--primary-color);
   border-radius: 50%;
   animation: blink 1s infinite;
+}
+
+/* Splash progress bar */
+.splash-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  animation: progressFill 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
 }
 
 @keyframes splashEntrance {
@@ -307,4 +395,3 @@ a:hover {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.3; }
 }
-
