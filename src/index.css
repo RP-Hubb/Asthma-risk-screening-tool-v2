@@ -107,17 +107,13 @@ body {
   animation: none;
   mix-blend-mode: normal;
 }
-::view-transition-old(root) {
+
+/* Ensure the new view is always on top and expands outward */
+html.theme-transitioning::view-transition-old(root) {
   z-index: 1;
 }
-::view-transition-new(root) {
+html.theme-transitioning::view-transition-new(root) {
   z-index: 2147483646;
-}
-[data-theme="dark"]::view-transition-old(root) {
-  z-index: 2147483646;
-}
-[data-theme="dark"]::view-transition-new(root) {
-  z-index: 1;
 }
 
 /* Subtle background texture */

@@ -32,12 +32,22 @@ export const ThemeToggle = () => {
       return;
     }
 
-    const x = e.clientX;
-    const y = e.clientY;
+    let x, y;
+    const button = e.currentTarget;
+    if (button) {
+      const rect = button.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    } else {
+      x = e.clientX || innerWidth / 2;
+      y = e.clientY || innerHeight / 2;
+    }
     const endRadius = Math.hypot(
       Math.max(x, innerWidth - x),
       Math.max(y, innerHeight - y)
     );
+
+    document.documentElement.classList.add('theme-transitioning');
 
     const transition = document.startViewTransition(() => {
       switchTheme();
@@ -51,16 +61,18 @@ export const ThemeToggle = () => {
       
       document.documentElement.animate(
         {
-          clipPath: isDark ? [...clipPath].reverse() : clipPath,
+          clipPath: clipPath,
         },
         {
-          duration: 400,
-          easing: 'ease-out',
-          pseudoElement: isDark
-            ? '::view-transition-old(root)'
-            : '::view-transition-new(root)',
+          duration: 500,
+          easing: 'ease-in-out',
+          pseudoElement: '::view-transition-new(root)',
         }
       );
+    });
+
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove('theme-transitioning');
     });
   };
 
