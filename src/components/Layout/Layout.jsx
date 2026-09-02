@@ -87,8 +87,6 @@ export const Layout = ({ children, currentRoute = 'dashboard', navigateTo }) => 
             <p>NOT A DIAGNOSTIC SYSTEM. NO MEDICAL ADVICE IS PROVIDED.</p>
           </div>
           <div className="footer-col align-right">
-            <p>UIZZE / IMPECCABLE DESIGN SYSTEM</p>
-            <p>BUILD: 2026.09.02-STABLE</p>
           </div>
         </div>
       </footer>

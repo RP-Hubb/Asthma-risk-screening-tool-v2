@@ -28,8 +28,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Use a smooth opacity/transform transition if we wanted a complex icon swap */
-  animation: fadeIn var(--transition-normal);
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.icon-sun, .icon-moon {
+  position: absolute;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.is-light .icon-sun {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+.is-light .icon-moon {
+  transform: rotate(90deg) scale(0);
+  opacity: 0;
+}
+
+.is-dark .icon-sun {
+  transform: rotate(-90deg) scale(0);
+  opacity: 0;
+}
+.is-dark .icon-moon {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
 }
 
 .theme-toggle:active {
