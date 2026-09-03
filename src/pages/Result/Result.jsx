@@ -92,18 +92,6 @@ export const Result = ({ result, navigateTo }) => {
                 </filter>
               </defs>
               
-              {/* Wind / Airflow background */}
-              <path 
-                d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" 
-                transform="translate(26, 26) scale(2)"
-                fill="none" 
-                stroke="var(--border-color)" 
-                strokeWidth="1.5" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-                opacity="0.3"
-              />
-
               <circle className="gauge-bg" cx="50" cy="50" r="42" strokeWidth="4" />
               <circle 
                 className="gauge-progress" 
@@ -115,20 +103,6 @@ export const Result = ({ result, navigateTo }) => {
                 strokeDasharray={`${(animatedProb / 100) * 263.89} 263.89`}
                 transform="rotate(-90 50 50)"
                 filter="url(#glow)"
-              />
-              
-              {/* Dynamic wind icon that fills with probability */}
-              <path 
-                d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" 
-                transform="translate(26, 26) scale(2)"
-                fill="none" 
-                stroke="url(#probGradient)" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-                opacity={0.2 + (animatedProb / 100) * 0.8}
-                filter="url(#glow)"
-                style={{ animation: 'pulseCore 3s ease-in-out infinite alternate' }}
               />
               
               <text className="gauge-text" x="50" y="48" style={{ fontWeight: 800, fill: 'var(--text-primary)', textShadow: '0 2px 10px rgba(47, 85, 212, 0.4)' }}>{animatedProb}%</text>
