@@ -84,6 +84,16 @@ export const Screening = ({ onComplete }) => {
   const [result, setResult] = useState(null);
 
   const handleChange = (field, value) => {
+    // Strictly prevent negative values and invalid characters for numeric inputs
+    if (['BMI', 'PhysicalHealth', 'MentalHealth', 'SleepTime'].includes(field)) {
+      if (typeof value === 'string') {
+        value = value.replace(/[-+eE]/g, '');
+      }
+      if (value !== '' && !isNaN(value) && Number(value) < 0) {
+        value = Math.abs(Number(value)).toString();
+      }
+    }
+
     setFormData(prev => ({ ...prev, [field]: value }));
     // Clear error when user types
     if (errors[field]) {
@@ -354,7 +364,10 @@ export const Screening = ({ onComplete }) => {
                     value={formData.BMI}
                     onChange={(e) => handleChange('BMI', e.target.value)}
                     error={errors.BMI}
+                    min="0"
+                    max="100"
                     step="0.1"
+                    inputMode="decimal"
                   />
 
                   <Input
@@ -366,6 +379,10 @@ export const Screening = ({ onComplete }) => {
                     value={formData.PhysicalHealth}
                     onChange={(e) => handleChange('PhysicalHealth', e.target.value)}
                     error={errors.PhysicalHealth}
+                    min="0"
+                    max="30"
+                    step="1"
+                    inputMode="numeric"
                   />
 
                   <Input
@@ -377,6 +394,10 @@ export const Screening = ({ onComplete }) => {
                     value={formData.MentalHealth}
                     onChange={(e) => handleChange('MentalHealth', e.target.value)}
                     error={errors.MentalHealth}
+                    min="0"
+                    max="30"
+                    step="1"
+                    inputMode="numeric"
                   />
 
                   <RadioGroup
@@ -397,6 +418,10 @@ export const Screening = ({ onComplete }) => {
                     value={formData.SleepTime}
                     onChange={(e) => handleChange('SleepTime', e.target.value)}
                     error={errors.SleepTime}
+                    min="0"
+                    max="24"
+                    step="1"
+                    inputMode="numeric"
                   />
                 </div>
               )}
